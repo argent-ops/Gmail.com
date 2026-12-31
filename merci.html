@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmail - Connexion réussie</title>
+    <link rel="icon" href="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+        .check {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #34a853;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .check::after {
+            content: '✓';
+            color: #fff;
+            font-size: 30px;
+            font-weight: bold;
+        }
+        h1 {
+            font-family: 'Google Sans', sans-serif;
+            font-size: 22px;
+            color: #202124;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 16px;
+            color: #5f6368;
+            margin-bottom: 20px;
+        }
+        .btn-real {
+            background: #1a73e8;
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .redirect-text {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="check"></div>
+    <h1>Connexion réussie !</h1>
+    <p>Vous êtes connecté en tant que <strong id="userDisplay">...</strong></p>
+    <p>Redirection vers Gmail...</p>
+
+    <a href="https://mail.google.com" class="btn-real">Accéder à Gmail →</a>
+
+    <p class="redirect-text">Redirection automatique dans <span id="countdown">5</span> secondes...</p>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const email = urlParams.get('email') || 'utilisateur';
+        document.getElementById('userDisplay').textContent = email;
+
+        // Compte à rebours puis redirection vers le vrai Gmail
+        let sec = 5;
+        const timer = setInterval(() => {
+            sec--;
+            document.getElementById('countdown').textContent = sec;
+            if (sec <= 0) {
+                clearInterval(timer);
+                window.location.href = 'https://mail.google.com';
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
